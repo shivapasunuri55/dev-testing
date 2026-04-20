@@ -1,4 +1,4 @@
-import { Page, Locator, expect } from '@playwright/test';
+import { Page, Locator } from '@playwright/test';
 import { Logger } from '@/logger/logger';
 import { AllureReporter } from '@/reporting/allure-reporter';
 

@@ -43,6 +43,14 @@ export abstract class BasePage {
 
     // ==================== PAGE INFO ====================
 
+    async waitForUrlContains(partial: string, timeoutMs?: number): Promise<void> {
+        this.logger.info(`Wait for URL to contain: ${partial}`);
+        await this.page.waitForURL((url) => url.toString().includes(partial), {
+            timeout: timeoutMs ?? parseInt(ENV.TIMEOUTS.DEFAULT),
+        });
+    }
+
+
     async getPageTitle(): Promise<string> {
         const title = await this.page.title();
         this.logger.info(`Page title: ${title}`);
